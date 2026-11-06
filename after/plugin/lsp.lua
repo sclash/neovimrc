@@ -225,15 +225,15 @@ vim.lsp.config("nixd", {
 			options = {
 				nixos = {
 					expr =
-					'(builtins.getFlake "/home/asergi/dotfiles/nixos").nixosConfigurations.nixos-os.options',
+					'(builtins.getFlake ("git+file://" + builtins.getEnv "HOME" + "/dotfiles?dir=nixos")).nixosConfigurations.default.options',
 				},
 				home_manager = {
 					expr =
-					'(builtins.getFlake "/home/asergi/dotfiles/nixos").homeConfigurations."asergi@nixos-os".options',
+					'(builtins.getFlake ("git+file://" + builtins.getEnv "HOME" + "/dotfiles?dir=nixos")).homeConfigurations.default.options',
 				},
 				flake_parts = {
 					expr =
-					'let flake = builtins.getFlake ("/home/asergi/dotfiles/nixos"); in flake.debug.options // flake.currentSystem.options',
+					'let flake = builtins.getFlake ("git+file://" + builtins.getEnv "HOME" + "/dotfiles?dir=nixos"); in flake.debug.options // flake.currentSystem.options',
 				},
 			},
 		},
