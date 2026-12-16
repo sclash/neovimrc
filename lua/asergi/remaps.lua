@@ -57,6 +57,15 @@ end)
 
 vim.keymap.set("n", "<leader>a", "<cmd>AerialToggle!<CR>")
 
+-- toggle the colorcolumn ruler
+vim.keymap.set("n", "<leader>cc", function()
+	if vim.wo.colorcolumn == "" then
+		vim.wo.colorcolumn = "100"
+	else
+		vim.wo.colorcolumn = ""
+	end
+end, { desc = "Toggle colorcolumn" })
+
 
 
 -- NO IDEA

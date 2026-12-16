@@ -4,6 +4,9 @@ vim.wo.number = true
 vim.wo.relativenumber = true
 vim.opt.scrolloff = 8
 vim.opt.updatetime = 50
+vim.opt.colorcolumn = "100"
+vim.opt.textwidth = 100
+vim.opt.formatoptions:append("tc")
 --vim.opt.termguicolors = true
 -- vim.api.nvim_set_hl(0, "Normal", { bg = "black" })
 

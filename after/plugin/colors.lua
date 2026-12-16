@@ -53,6 +53,7 @@ require('catppuccin').setup({
 })
 -- require('onedark').load()
 vim.cmd("colorscheme onedark")
+vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#242426", ctermbg = "NONE" })
 -- vim.cmd("colorscheme rose-pine")
 -- vim.cmd("colorscheme kanagawa")
 -- vim.cmd("colorscheme catppuccin")
