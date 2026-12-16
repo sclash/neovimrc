@@ -4,7 +4,7 @@ vim.wo.number = true
 vim.wo.relativenumber = true
 vim.opt.scrolloff = 8
 vim.opt.updatetime = 50
-vim.opt.colorcolumn = "100"
+vim.opt.colorcolumn = ""
 vim.opt.textwidth = 100
 vim.opt.formatoptions:append("tc")
 --vim.opt.termguicolors = true
