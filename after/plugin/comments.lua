@@ -41,7 +41,22 @@ require("Comment").setup {
 
 	-- Pre-hook, called before commenting the line
 	--    Can be used to determine the commentstring value
-	pre_hook = nil,
+	-- Resolve from Comment's built-in ft table by filetype instead of the
+	-- treesitter path: on Neovim 0.12 `vim.treesitter.get_parser(0)` returns
+	-- nil when no parser is installed (e.g. lean), which crashes
+	-- `Comment.ft.calculate`.
+	pre_hook = function(ctx)
+		local cstr = require("Comment.ft").get(vim.bo.filetype, ctx.ctype)
+		if cstr then
+			return cstr
+		end
+		-- Only fall back to the native commentstring for linewise comments.
+		-- Returning nil for blockwise keeps Comment.nvim's
+		-- "doesn't support block comments" error.
+		if ctx.ctype == require("Comment.utils").ctype.linewise then
+			return vim.bo.commentstring
+		end
+	end,
 
 	-- Post-hook, called after commenting is done
 	--    Can be used to alter any formatting / newlines / etc. after commenting
@@ -55,3 +70,4 @@ require("Comment").setup {
 
 local comment_ft = require "Comment.ft"
 comment_ft.set("lua", { "--%s", "--[[%s]]" })
+comment_ft.set("lean", { "--%s", "/-%s-/" })

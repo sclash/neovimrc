@@ -50,7 +50,8 @@ require('lazy').setup({
 				"toml", "css", "scss", "html", "http", "llvm", "make", "cmake", "nginx", "astro", "vue",
 				"gitignore",
 				"go", "zig", "qmljs", "cpp", "cuda", "objdump", "odin", "regex", "xml", "dockerfile",
-				"lua", "nix", "markdown", "markdown_inline", "bash", "json", "yaml", "disassembly"
+				"lua", "nix", "markdown", "markdown_inline", "bash", "json", "yaml", "disassembly",
+				"lean"
 			})
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function(ev)
