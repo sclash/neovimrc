@@ -122,6 +122,15 @@ require('lazy').setup({
 	{ "tpope/vim-fugitive" },
 
 	{ 'neovim/nvim-lspconfig' },
+	{
+		'Julian/lean.nvim',
+		event = { 'BufReadPre *.lean', 'BufNewFile *.lean' },
+		init = function()
+			vim.g.lean_config = {
+				mappings = true,
+			}
+		end,
+	},
 	-- { 'hrsh7th/cmp-nvim-lsp' },
 	-- { 'hrsh7th/nvim-cmp' },
 	{ 'L3MON4D3/LuaSnip' },
