@@ -2,6 +2,10 @@
 -- Lua is intentionally absent: no stylua, so <leader>f falls back to lua_ls
 -- through lsp_format = "fallback" in lua/asergi/remaps.lua.
 require("conform").setup({
+	format_on_save = {
+		timeout_ms = 1000,
+		lsp_format = "fallback",
+	},
 	formatters_by_ft = {
 		nix = { "nixfmt" },
 		python = { "black" },
