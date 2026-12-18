@@ -462,12 +462,45 @@ vim.lsp.config('lua_ls', {
 	},
 })
 
+-- astro-ls needs a TypeScript <= 6 SDK (TS 7 dropped tsserverlibrary.js).
+-- Prefer the project's own TypeScript, fall back to the path printed by the
+-- astro-tsdk helper (nixos/programs/nvim-lsp.nix).
+local astro_tsdk = ""
+if vim.fn.executable("astro-tsdk") == 1 then
+	astro_tsdk = vim.trim(vim.fn.system({ "astro-tsdk" }))
+end
+if astro_tsdk ~= "" then
+	vim.lsp.config("astro", {
+		before_init = function(_, config)
+			local local_ts = vim.fs.find("node_modules/typescript/lib/tsserverlibrary.js", {
+				path = config.root_dir,
+				upward = true,
+			})[1]
+			config.init_options = config.init_options or {}
+			config.init_options.typescript = config.init_options.typescript or {}
+			config.init_options.typescript.tsdk = local_ts and vim.fs.dirname(local_ts) or astro_tsdk
+		end,
+	})
+end
+
+-- Neovim detects compose files as plain `yaml`, so
+-- docker_compose_language_service (filetypes = yaml.docker-compose) never
+-- attached. Map the standard Compose filenames explicitly.
+vim.filetype.add({
+	filename = {
+		["compose.yaml"] = "yaml.docker-compose",
+		["compose.yml"] = "yaml.docker-compose",
+		["docker-compose.yaml"] = "yaml.docker-compose",
+		["docker-compose.yml"] = "yaml.docker-compose",
+	},
+})
+
 -- Servers previously installed by mason-lspconfig are now nix packages
 -- (see nixos/programs/nvim-lsp.nix). clangd, qmlls, nixd and mojo are
 -- enabled above; vtsls and vue_ls are enabled at the bottom of this file.
 vim.lsp.enable({
-	'bashls', 'rust_analyzer', 'pyright', 'html', 'astro', 'lua_ls',
-	'tailwindcss', 'jsonls', 'dockerls', 'docker_compose_language_service',
+	'bashls', 'rust_analyzer', 'pyright', 'html', 'cssls', 'astro', 'lua_ls',
+	'tailwindcss', 'jsonls', 'yamlls', 'dockerls', 'docker_compose_language_service',
 	'zls', 'markdown_oxide', 'texlab', 'emmet_language_server', 'gopls', 'nu-lsp'
 })
 

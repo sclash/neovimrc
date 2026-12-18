@@ -44,16 +44,11 @@ vim.keymap.set("n", "<leader>S", [[:%s/\<<C-r><C-w>\>//gI<Left><Left><Left>]])
 
 
 
--- format file using the lsp formatter cnfigures (check after/lsp.lua)
--- vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
+-- format file: external formatters via conform (after/plugin/conform.lua),
+-- falling back to the LSP formatter (lua_ls) when no tool is configured
 vim.keymap.set('n', '<leader>f', function()
-	vim.lsp.buf.format({
-		filter = function(client)
-			-- Exclude clangd from formatting
-			return client.name ~= 'clangd'
-		end,
-	})
-end)
+	require("conform").format({ async = false, lsp_format = "fallback" })
+end, { desc = "Format file" })
 
 vim.keymap.set("n", "<leader>a", "<cmd>AerialToggle!<CR>")
 

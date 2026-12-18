@@ -123,6 +123,7 @@ require('lazy').setup({
 	{ "tpope/vim-fugitive" },
 
 	{ 'neovim/nvim-lspconfig' },
+	{ 'stevearc/conform.nvim' },
 	{
 		'Julian/lean.nvim',
 		event = { 'BufReadPre *.lean', 'BufNewFile *.lean' },
