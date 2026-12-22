@@ -211,7 +211,7 @@ end, { desc = "Refresh cached nix glibc/gcc includes for clangd" })
 --
 --
 vim.lsp.config("nixd", {
-	cmd = { "nixd" },
+	cmd = { "env", "-u", "LD_LIBRARY_PATH", "nixd" },
 	filetypes = { "nix" },
 	root_markers = { "flake.nix", ".git" },
 	settings = {
