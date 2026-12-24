@@ -34,7 +34,7 @@ require('lazy').setup({
 	{
 		"sclash/md-reader.nvim",
 		main = "mdr",
-		opts = { auto = true },
+		opts = { auto = false },
 	},
 	-- FUNDAMENTAL
 	-- { "nvim-treesitter/nvim-treesitter",   lazy = false, build = ":TSUpdate" },
