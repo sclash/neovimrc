@@ -105,7 +105,7 @@ local hm_qml = "/etc/profiles/per-user/asergi/lib/qt-6/qml"
 -- end
 vim.lsp.config("qmlls", {
 	-- cmd = qmlls_cmd,
-	cmd = {"qmlls", "-E", "-I", hm_qml},
+	cmd = { "qmlls", "-E", "-I", hm_qml },
 	-- cmd = { "qmlls", "-E" },
 	filetypes = { "qml", "qmljs" },
 	root_markers = { ".git", "shell.qml" },
@@ -326,7 +326,7 @@ vim.lsp.config("emmet_language_server", {
 	filetypes = { "html" },
 })
 vim.lsp.config("nu-lsp", {
-	cmd = {"nu", "--lsp"},
+	cmd = { "nu", "--lsp" },
 	filetypes = { "nu" },
 })
 
@@ -501,7 +501,8 @@ vim.filetype.add({
 vim.lsp.enable({
 	'bashls', 'rust_analyzer', 'pyright', 'html', 'cssls', 'astro', 'lua_ls',
 	'tailwindcss', 'jsonls', 'yamlls', 'dockerls', 'docker_compose_language_service',
-	'zls', 'markdown_oxide', 'texlab', 'emmet_language_server', 'gopls', 'nu-lsp'
+	'zls', 'markdown_oxide', 'texlab', 'emmet_language_server', 'gopls', 'nu-lsp',
+	'taplo'
 })
 
 -- @vue/typescript-plugin location: resolve it from the nix vue-language-server
@@ -527,8 +528,9 @@ local vue_language_server_path = vue_typescript_plugin_path()
 if not vue_language_server_path then
 	-- fallback: legacy mason install path (only used while the mason data dir still exists)
 	vue_language_server_path = vim.fn.stdpath('data') ..
-		"/mason/packages/vue-language-server/node_modules/@vue/language-server"
-	vim.notify("vue-language-server not found on PATH: using mason fallback for @vue/typescript-plugin", vim.log.levels.WARN)
+	    "/mason/packages/vue-language-server/node_modules/@vue/language-server"
+	vim.notify("vue-language-server not found on PATH: using mason fallback for @vue/typescript-plugin",
+		vim.log.levels.WARN)
 end
 local tsserver_filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue', }
 local vue_plugin = {
