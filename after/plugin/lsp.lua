@@ -502,7 +502,7 @@ vim.lsp.enable({
 	'bashls', 'rust_analyzer', 'pyright', 'html', 'cssls', 'astro', 'lua_ls',
 	'tailwindcss', 'jsonls', 'yamlls', 'dockerls', 'docker_compose_language_service',
 	'zls', 'markdown_oxide', 'texlab', 'emmet_language_server', 'gopls', 'nu-lsp',
-	'taplo'
+	'tombi'
 })
 
 -- @vue/typescript-plugin location: resolve it from the nix vue-language-server
